@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { setBounded } from "./cache.js";
+
 // Bounded retrieval over fetched page content. fetch_content shows the first
 // INLINE_CONTENT_CHARS inline and retains the full extracted markdown, so
 // get_search_content can page through the rest (offset/limit) or locate a
@@ -47,15 +49,11 @@ export function storeContent(
   content: string,
 ): string {
   const id = newId();
-  contentCache.set(id, {
+  setBounded(contentCache, id, {
     title,
     url,
     content: content.slice(0, MAX_RETAINED_CHARS),
-  });
-  if (contentCache.size > MAX_ENTRIES) {
-    const oldest = contentCache.keys().next().value;
-    if (oldest !== undefined) contentCache.delete(oldest);
-  }
+  }, MAX_ENTRIES);
   return id;
 }
 

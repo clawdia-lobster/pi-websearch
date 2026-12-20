@@ -15,7 +15,9 @@ import {
   findInContent,
   type FindMode,
 } from "./content.js";
+import { setBounded } from "./cache.js";
 
+const MAX_SEARCH_CACHE_ENTRIES = 64;
 const searchCache = new Map<
   string,
   { query: string; results: SearchResult[]; engines: string[] }
@@ -102,11 +104,11 @@ export default function (pi: ExtensionAPI) {
           engines: params.engines,
         });
         const searchId = generateId();
-        searchCache.set(searchId, {
+        setBounded(searchCache, searchId, {
           query: params.query,
           results,
           engines,
-        });
+        }, MAX_SEARCH_CACHE_ENTRIES);
 
         return {
           content: [

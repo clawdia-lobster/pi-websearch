@@ -93,6 +93,12 @@ Retention is in-memory only (lost on session end), capped at 500 000 characters
 per page and 64 pages, oldest evicted first. The `responseId` to page by is
 returned in `fetch_content`'s `details`.
 
+## Resource bounds
+
+The in-memory search-result cache holds at most 64 entries; the oldest entry is
+evicted first. Fetched response bodies are limited to 5 MiB while streaming,
+including responses without a `Content-Length` header.
+
 ## Useful-hit list
 
 Whenever `fetch_content` successfully retrieves a page, its domain is appended

@@ -301,6 +301,10 @@ served.
 
 ### Constraints
 
+- The in-memory search-result cache MUST hold at most 64 entries, evicting the
+  oldest entry first.
+- Fetched response bodies MUST be limited to 5 MiB while streaming,
+  including responses without a `Content-Length` header.
 - Engine API keys MUST be read from environment variables (`MOJEEK_API_KEY`,
   `KAGI_API_KEY`, `SEARXNG_API_KEY`) and MUST NOT be committed, logged, or
   returned in tool output. `SEARXNG_URL` is likewise environment-supplied:
@@ -437,9 +441,14 @@ web_search({ query: "ffmpeg filter_complex" })   // SearXNG degraded, ddg challe
 
 ---
 
-*Version: 1.6.1 | Updated: 2026-11-08*
+*Version: 1.6.2 | Updated: 2026-12-20*
 
 ## Changelog
+
+- 1.6.2 (2026-12-20): Bounded the in-memory search-result cache to 64 entries
+  and enforced the 5 MiB fetch limit while streaming response bodies, including
+  responses without `Content-Length`. Added regression coverage for cache
+  eviction and oversized streamed bodies.
 
 - 1.6.1 (2026-11-08): Documentation fix: the README described the usage
   aggregator as git-checkout-only while `package.json` ships `scripts/` in the
